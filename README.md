@@ -1,8 +1,10 @@
 # The Szemerédi–Petruska conjecture in Lean 4
 
 This repository contains a complete formal proof of the Szemerédi–Petruska conjecture for all `m ≥ 1`, of
-the theorems that it is built from, of the description of all cases of equality, and of Eckhoff's
-conjecture on convex sets in the plane, which follows from it.
+the theorems that it is built from, and of Eckhoff's conjecture on convex sets in the plane, which follows
+from it. It also contains a formal proof that every case of equality has one of a few explicit forms. The
+converse, that all these forms do give equality, is not formalised (see
+[below](#what-is-not-formalised)).
 
 The informal proof is in the preprint *A proof of the Szemerédi–Petruska conjecture* by XunDi Bai,
 [doi:10.5281/zenodo.25513378](https://doi.org/10.5281/zenodo.25513378). The preprint has not been
@@ -39,7 +41,7 @@ of equality.
 | `SP.least_defect_asymptotic` | this `m` satisfies `m < √(2n) < m + 2` |
 | `SP.graph_extremal` | a graph with equality in `SP.graph_bound` is, up to isolated vertices, the complete graph with `T + 1` vertices, or `T = 3` and it is the cycle with five vertices, or it consists of `k` disjoint stars with `s` leaves each, `T + 1 = k + s`, `s = k` or `s = k - 1` |
 | `SP.extremal` | a hypergraph with equality in `SP.main` is `K_{t+1}⁺`, or `t = 2` and it is `(2K₂)⁺`, or `t = 3` and it is `C₅⁺`; here `Δ⁺` arises from the graph `Δ` when every edge is enlarged by a new vertex of its own |
-| `SP.structure_unique` | for `m ≥ 4` there is, up to the names of the elements, only one `(n, m)`-structure with `n = (m + 2).choose 2` elements |
+| `SP.structure_unique` | for `m ≥ 4` every `(n, m)`-structure with `n = (m + 2).choose 2` elements is, up to the names of the elements, one explicit family of sets |
 
 An `(n, m)`-structure (Jobson, Kézdy, Pervenecki 2019; Kézdy, Lehel 2023) is a minimal family of largest
 cliques with empty intersection; the exact conditions are the fields of `SP.IsStructure`.
@@ -102,6 +104,10 @@ did not search MathSciNet. Full references are in [`formalization.yaml`](formali
 * the direction of the equivalence of Gyárfás, Lehel and Tuza that the proof does not need;
 * the converse of `SP.extremal`: that `K_{t+1}⁺`, `(2K₂)⁺` and `C₅⁺` are `τ`-critical and give equality.
   `SP.bound_attained` shows that the bound of the conjecture itself is attained;
+* the converse of `SP.graph_extremal`: that the graphs in its list satisfy the hypothesis and give
+  equality;
+* the converse of `SP.structure_unique`: that the family of sets in its conclusion is an
+  `(n, m)`-structure for every `m ≥ 4`. `Check.lean` contains the case `m = 2`;
 * the enumeration of small cases by computer (Remark 7.5 of the preprint). The proofs do not use it.
 
 `(m + 2).choose 2` is not claimed to be the best possible number in `SP.eckhoff`. For `m = 4` the smallest
@@ -109,31 +115,129 @@ number is `14` and not `15`, by Jobson, Kézdy and Lehel (2021).
 
 ## The proof
 
-1. **Decomposition** (`SzemerediPetruska/Decomp.lean`). Take a linear family of edges that covers as many
-   vertices as possible. If a vertex `w` is not covered, an edge that contains `w` can replace a member of
-   the family, so that `w` is covered and exactly one other vertex is not. Sequences of such exchanges
-   lead to a set of four vertices all of whose triples are edges. Every transversal contains at least two
-   vertices of such a set.
-2. **Graphs** (`SzemerediPetruska/Graph.lean`). `SP.graph_bound` is proved by induction on `T`. Every step
-   contracts one edge. Graphs with and without vertices of degree one are treated separately.
-3. **The bound** (`SzemerediPetruska/Main.lean`). Take a smallest part of the linear family that covers the
-   same vertices. Every member of it has a vertex that is in no other member. Delete this vertex; the
-   pairs that remain are the edges of a graph to which `SP.graph_bound` applies.
-4. **The conjecture and the plane** (`SzemerediPetruska/Conjecture.lean`). The complements of the cliques
-   of `G` are the transversals of the hypergraph of all triples that are not in `G`. A minimal
-   subhypergraph with transversal number `m` is `τ`-critical and contains every vertex. For Eckhoff's
-   conjecture the hypergraph consists of the triples of convex sets with no common point, and the last
-   step is Helly's theorem from Mathlib.
+This is the proof as it is carried out in Lean. In steps 1, 3 and 6, `H` is a `3`-uniform `τ`-critical
+hypergraph with transversal number `t`.
 
-5. **Equality in the graph bound** (`SzemerediPetruska/GraphExtremal.lean`). The induction of step 2 is
-   followed again with the additional information that every estimate is an equality.
+1. **Decomposition** (`SzemerediPetruska/Decomp.lean`). Take a linear family of edges of `H` that covers as
+   many vertices as possible. If a vertex `w` is not covered, an edge that contains `w` can replace a
+   member of the family. Then `w` is covered, exactly one vertex of the old member is not, and the new
+   family is again linear and as large. By criticality `w` lies in a smallest transversal. This is used to
+   show that some member consists only of vertices that can be uncovered by sequences of such exchanges,
+   and that a sequence of exchanges leads to a member that forms, together with the uncovered vertex, a
+   set of four vertices all of whose triples are edges. Call such a set a block. Among the families that
+   cover as many vertices as possible, choose one for which the largest number of uncovered vertices
+   belong to blocks. Then every uncovered vertex belongs to a block, the blocks are disjoint, and they are
+   disjoint from the other members of the family.
+
+2. **The graph bound** (`SzemerediPetruska/Graph.lean`). `SP.graph_bound` is proved by induction on `T`.
+   For `T = 0` there are no edges. For an edge `xy` let `a` be the number of the other neighbours of `x`
+   and `y`, let `b` be the number of the leaves (vertices of degree one) among them, and let `c` be `0` if
+   `x` and `y` have a common neighbour and `1` otherwise. The bounds for `T` and `T - 1` differ by
+   `T + 1`. There are three branches.
+   * *Contraction.* Suppose that `a + b + c ≤ T - 1` for some edge `xy`. Contract `xy`, where the merged
+     vertex keeps only the common neighbours of `x` and `y`. The new graph satisfies the hypothesis for
+     `T - 1`. At most `a + 1` edges and at most `1 + b + c` non-isolated vertices are lost, together at
+     most `T + 1`, and the induction hypothesis applies.
+   * *Deletion of edges at leaves.* Suppose that no edge can be contracted in this way and that there is a
+     leaf. If `T = 1`, the graph has only one edge. Let `T ≥ 2`, and let `A` be the set of the vertices
+     that are adjacent to a leaf. The proof shows that every edge has exactly one end in `A` and that
+     `2|A| ≤ T + 1`. For every vertex in `A` delete the edge to one of its leaves. The new graph satisfies
+     the hypothesis for `T - 1`, at most `|A|` edges and `|A|` non-isolated vertices are lost, and the
+     induction hypothesis applies.
+   * *Direct counting.* Suppose that no edge can be contracted in this way and that there are no leaves.
+     Then there are no triangles, and either there are at most `T + 1` non-isolated vertices, or all of
+     them have the same degree `d`, where `2d = T + 1`, and there are at most `3d - 1` of them. In both
+     cases the bound follows by counting the edges. The induction hypothesis is not used.
+
+3. **The bound for hypergraphs** (`SzemerediPetruska/Main.lean`). Let `F` be the linear family and let `k`
+   be the number of the blocks of step 1. Let `U` be the set of the vertices that are covered by `F`.
+   * *The graph.* Take a smallest subfamily of `F` that covers `U`. Every member `f` of it has a private
+     vertex, which is in no other member. Delete the private vertex from `f`; two vertices remain. These
+     pairs are different for different members, because `F` is linear. They are the edges of a graph, and
+     every vertex in `U` is a vertex of this graph or the private vertex of some member. So `|U|` is at
+     most the number of edges plus the number of vertices of the graph.
+   * *The hypothesis of the graph bound.* Let `p` be the pair of the member `f`. Because `H` is critical,
+     there is a set `S` of at most `t - 1` vertices that avoids `f` and meets every other edge of `H`. Every
+     block has at least two vertices in `S`, because `S` meets all its triples. So at most `t - 1 - 2k`
+     vertices of `S` are in `U`. If one of them is the private vertex of a member `g`, replace it by a
+     vertex of the pair of `g` that is not in `p`. The result is a set of at most `t - 1 - 2k` vertices
+     that avoids `p` and meets all other pairs.
+   * *Conclusion.* `SP.graph_bound` with `T = t - 2k` gives `|U| ≤ (t - 2k + 2).choose 2`. The blocks
+     contain at most `4k` further vertices, and `2k ≤ t`, because a transversal with `t` vertices has at
+     least two vertices in every block. The inequality
+     `(t - 2k + 2).choose 2 + 4k ≤ (t + 2).choose 2` completes the proof of `SP.main`.
+
+4. **The conjecture and the plane** (`SzemerediPetruska/Conjecture.lean`, `SzemerediPetruska/Cliques.lean`).
+   * *The conjecture.* The complements of the cliques of `G` are the transversals of the hypergraph of all
+     triples that are not in `G`. So all transversals of this hypergraph have at least `m` vertices. A
+     minimal subhypergraph with this property is `τ`-critical with transversal number `m`. It contains
+     every vertex `v`: otherwise take the complement of a largest clique that does not contain `v` and
+     delete `v` from it; this would be a transversal with `m - 1` vertices. Now `SP.main` gives the bound.
+     The same argument shows that this subhypergraph contains every vertex that is not in all largest
+     cliques, which gives `SP.card_common_ge`.
+   * *Eckhoff's conjecture.* Consider the hypergraph whose vertices are the members of the family and whose
+     edges are the triples of members that have no common point. Suppose that it has no transversal with
+     at most `m - 1` elements. Then it contains a `τ`-critical subhypergraph `H'` with transversal number
+     `m`. By `SP.main`, `H'` has at most `(m + 2).choose 2` vertices. The family has at least so many
+     members, so the vertex set of `H'` can be extended to a subfamily with exactly `(m + 2).choose 2`
+     members. By hypothesis some point `p` is common to all but
+     at most `m - 1` members of this subfamily. The members that do not contain `p` form a transversal of
+     `H'`, because the three members of an edge of `H'` have no common point. This transversal has at most
+     `m - 1` elements, a contradiction. So there is a transversal `D` with at most `m - 1` elements. After
+     the deletion of `D` at least three members remain, and any three of them have a common point. By
+     Helly's theorem in the plane, from Mathlib, all the remaining members have a common point.
+
+5. **Equality in the graph bound** (`SzemerediPetruska/GraphExtremal.lean`). The proof is by induction on
+   `T` with the branches of step 2. For `T = 1` the graph is a single edge.
+   * *Contraction.* If some edge can be contracted as in step 2, then the contracted graph has equality for
+     `T - 1`, and all estimates of step 2 for this edge are equalities. By the induction hypothesis, which
+     is the classification for `T - 1`, the contracted graph is in the list. If it is complete, then `G` is
+     complete or, for `T = 2`, consists of two disjoint edges. It cannot be the cycle with five vertices.
+     If it consists of at least two stars, then `G` consists of one star more.
+   * *The other branches* are treated directly, without the classification for `T - 1`. If no edge can be
+     contracted and there is a leaf, then equality in the estimates of step 2 (which use the bound for
+     `T - 1`) gives `2|A| = T + 1`, and `G` consists of `|A|` stars with `|A|` leaves each. If there are no
+     leaves, then the counts of step 2 leave only the case `d = 2`, `T = 3` with five vertices, and `G` is
+     the cycle with five vertices.
+
 6. **Equality for hypergraphs** (`SzemerediPetruska/Extremal.lean`, `SzemerediPetruska/Structures.lean`).
-   If the bound of step 3 is attained, the four-element sets of step 1 do not occur and the graph of step 3
-   is one of the graphs of step 5. Stars with two or more leaves are impossible, because then some edge
-   that misses all centres would need at least four vertices. In the other cases the linear family is the
-   whole hypergraph.
-7. **The least defect** (`SzemerediPetruska/Cliques.lean`, `SzemerediPetruska/Piercing.lean`). The examples
-   come from proper edge colourings of complete graphs with a prescribed number of colours.
+   If the bound of step 3 is attained, then `k = 0`, because the last inequality of step 3 is strict for
+   `k ≥ 1`, and the graph of step 3 is one of the graphs of step 5 with `T = t`. Two or more stars with two
+   or more leaves each are impossible: there are fewer than `t` centres, so some edge of `H` misses all of
+   them, and this edge would need at least two vertices for each star. In the other cases every vertex
+   cover of the graph has at least `t` vertices. So the subfamily of step 3 has no transversal with fewer
+   than `t` vertices and, by criticality, it is the whole hypergraph `H`. This gives `SP.extremal`. For
+   `SP.structure_unique`, the triples that are in no member of the structure contain a `τ`-critical
+   hypergraph with transversal number `m` that covers all elements. It is `K_{m+1}⁺` by `SP.extremal`, and
+   the complements of the members of the structure are transversals of it with `m` elements. The members
+   are determined from this.
+
+7. **The least defect** (`SzemerediPetruska/Piercing.lean`). Let the edges of the complete graph with
+   `m + 1` vertices be properly coloured with exactly `c` colours. The vertices and the colours together
+   carry the hypergraph of the triples `{i, j, colour of ij}`. Its transversal number is `m`, and every
+   vertex is in a transversal with `m` elements. So its complement is a hypergraph on `m + 1 + c` vertices
+   as in the conjecture. If all edges have different colours, this gives `SP.bound_attained`. For
+   `m ≥ 4` the colours `i + j` modulo `m + 1` give a proper colouring with at most `m + 1` colours, and for
+   `m = 3` there is one with three colours. Giving a new colour to one edge at a time, one obtains all
+   numbers of colours from `m.choose 2` to `(m + 1).choose 2`. This gives the examples for
+   `SP.least_defect`; that `m` cannot be smaller follows from `SP.card_common_ge`.
+
+### Finite checks inside the proof
+
+Two finite facts in the proof are verified by evaluation, with Lean's `decide`:
+
+* every vertex cover of the cycle with five vertices has at least three vertices
+  (`SP.c5_cover` in `GraphExtremal.lean`). It is used in step 5, to exclude the cycle as the contracted
+  graph, and in step 6, for the case `C₅⁺`;
+* the colouring of the edges of `K₄` in the case `m = 3` of step 7 is proper and has exactly three
+  colours (`SP.colouring_base` in `Piercing.lean`).
+
+Otherwise `decide` is used only for numerical identities such as `(4).choose 2 = 6` and for the examples
+in `Check.lean`. These checks are part of the formal proof and are accepted by the kernel. They have
+nothing to do with the enumeration of small hypergraphs by computer that the preprint reports in its
+Remark 7.5. That enumeration is an independent test outside Lean, and no proof depends on it.
+
+### Differences from the written proof
 
 The formal proof of the graph bound differs from the written one in two places. For graphs without
 vertices of degree one there is no division into bipartite and non-bipartite graphs. For graphs with

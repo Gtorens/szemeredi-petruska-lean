@@ -12,12 +12,14 @@ project:
     Two results of independent interest are used for it and are also stated: a decomposition theorem,
     by which the vertices of such a hypergraph are covered by a linear family of edges and by
     pairwise disjoint complete 3-uniform hypergraphs on four vertices, and the bound
-    |E| + |V| ≤ binom(T+2, 2) for a class of graphs that contains the τ-critical graphs with
-    transversal number T. As a consequence the project proves Eckhoff's conjecture on finite families
-    of convex sets in the plane, a version of Helly's theorem in which up to m - 1 sets may be left
-    out. It also proves that the bound of the conjecture is attained for every m, describes all graphs
-    and all τ-critical hypergraphs with equality in these bounds, and proves that for m ≥ 4 the extremal
-    structure is unique, as was conjectured by Jobson, Kézdy, Pervenecki and Lehel.
+    |E| + |V| ≤ binom(T+2, 2), where V is the set of non-isolated vertices, for a class of graphs that
+    contains the τ-critical graphs with transversal number T. As a consequence the project proves
+    Eckhoff's conjecture on finite families of convex sets in the plane, a version of Helly's theorem in
+    which up to m - 1 sets may be left out. It also proves that the bound of the conjecture is attained for every m, that every graph and
+    every τ-critical hypergraph with equality in these bounds has one of a few explicit forms, and that
+    for m ≥ 4 every extremal structure in the sense of Jobson, Kézdy, Pervenecki and Lehel is, up to the
+    names of its elements, one explicit family of sets, as they conjectured. The converse, that all the
+    listed forms give equality, is not part of the formalisation.
   authors:
     - "XunDi Bai"
   license: "Apache-2.0"
@@ -103,8 +105,11 @@ sources:
     id: "https://doi.org/10.37236/9978"
     type: paper
     location: "Electronic Journal of Combinatorics 28 (2021), Paper P3.43"
-    relationship: background
-    note: "Deduces Eckhoff's conjecture from the Szemerédi–Petruska conjecture. SP.eckhoff follows this deduction."
+    relationship: adapts
+    note: >-
+      Deduces Eckhoff's conjecture from the Szemerédi–Petruska conjecture. SP.eckhoff applies this
+      deduction to the proved conjecture, in the form SP.main.
+    author_endorsement: not-contacted
   - title: "On a conjecture of Szemerédi and Petruska"
     authors: ["Adam S. Jobson", "André E. Kézdy", "Tim Pervenecki"]
     id: "https://arxiv.org/abs/1904.04921"
@@ -139,11 +144,13 @@ status:
     Fully formalised: the Szemerédi–Petruska conjecture for all m ≥ 1, the bound for 3-uniform
     τ-critical hypergraphs, the decomposition theorem, the graph bound, Eckhoff's conjecture, the
     statement that at least n - binom(m+2, 2) vertices belong to all largest cliques, the examples that
-    show that the bound is attained for every m, the least m for a given n ≥ 7, the description of all
-    cases of equality for graphs and for hypergraphs, and the uniqueness of the extremal structure for
-    m ≥ 4. Not formalised: the direction of the equivalence of Gyárfás, Lehel and Tuza that is not needed
-    for the proof, the fact that the three hypergraphs of SP.extremal are τ-critical and give
-    equality, and the enumeration of small cases by computer.
+    show that the bound is attained for every m, the least m for a given n ≥ 7, the statements that every
+    graph and every τ-critical hypergraph with equality has one of the listed forms, and the statement
+    that for m ≥ 4 every extremal structure is one explicit family up to the names of its elements. Not
+    formalised: the direction of the equivalence of Gyárfás, Lehel and Tuza that is not needed for the
+    proof, the converses of the three statements on equality (that the listed graphs and hypergraphs and
+    the explicit family satisfy the hypotheses and give equality), and the enumeration of small cases by
+    computer.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

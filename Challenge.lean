@@ -13,26 +13,28 @@ on `n` vertices have `n - m` vertices, `m ≥ 1`, and let no vertex belong to al
 `n ≤ (m + 2).choose 2`.
 
 This is `SP.szemeredi_petruska`. The other theorems are the parts of the proof that are of interest by
-themselves, the cases of equality, and some consequences.
+themselves, necessary conditions for equality, and some consequences.
 
 * `SP.main`: a `τ`-critical `3`-uniform hypergraph with transversal number `t` has at most
   `(t + 2).choose 2` vertices. Gyárfás, Lehel and Tuza (1982) observed that this is equivalent to
   the conjecture.
 * `SP.decomposition`: the vertices of such a hypergraph are covered by a linear family of edges and
   by pairwise disjoint complete `3`-uniform hypergraphs on four vertices.
-* `SP.graph_bound`: the bound `|E| + |V| ≤ (T + 2).choose 2` for a class of graphs that contains the
-  `τ`-critical graphs with transversal number `T`. For `τ`-critical graphs it is due to Gyárfás and
-  Lehel.
+* `SP.graph_bound`: the bound `|E| + |V| ≤ (T + 2).choose 2`, where `V` is the set of non-isolated
+  vertices, for a class of graphs that contains the `τ`-critical graphs with transversal number `T`.
+  For `τ`-critical graphs it is due to Gyárfás and Lehel.
 * `SP.eckhoff`: Eckhoff's conjecture on finite families of convex sets in the plane, which Jobson,
   Kézdy and Lehel deduced from the Szemerédi–Petruska conjecture.
 * `SP.card_common_ge`: without the condition that no vertex is in all largest cliques, at least
   `n - (m + 2).choose 2` vertices are in all of them.
 * `SP.bound_attained`: the bound of the conjecture is attained for every `m ≥ 1` (this was known).
 * `SP.least_defect`, `SP.least_defect_asymptotic`: the least possible `m` for a given `n ≥ 7`.
-* `SP.graph_extremal`, `SP.extremal`: all graphs and all critical hypergraphs with equality in
-  `SP.graph_bound` and `SP.main`.
-* `SP.structure_unique`: for `m ≥ 4` the extremal `(n, m)`-structure is unique, as Jobson, Kézdy,
-  Pervenecki and Lehel conjectured.
+* `SP.graph_extremal`, `SP.extremal`: every graph with equality in `SP.graph_bound` and every critical
+  hypergraph with equality in `SP.main` has one of the listed forms. The converse, that all the listed
+  forms satisfy the hypotheses and give equality, is not stated here.
+* `SP.structure_unique`: for `m ≥ 4` every extremal `(n, m)`-structure is, up to the names of the
+  elements, one explicit family of sets. Jobson, Kézdy, Pervenecki and Lehel conjectured that the
+  extremal structure is unique.
 -/
 
 @[expose] public section
