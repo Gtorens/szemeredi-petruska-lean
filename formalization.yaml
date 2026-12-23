@@ -1,0 +1,255 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Szemerédi–Petruska conjecture on the largest cliques of 3-uniform hypergraphs"
+  description: >-
+    Szemerédi and Petruska (1972) studied 3-uniform hypergraphs on n vertices whose largest cliques
+    have n - m vertices, m ≥ 1, and have no common vertex. The conjecture that is named after them
+    says that n is at most binom(m+2, 2). This project contains a complete Lean proof of the
+    conjecture for all m. The main step is the equivalent form of Gyárfás, Lehel and Tuza: a
+    3-uniform τ-critical hypergraph with transversal number t has at most binom(t+2, 2) vertices.
+    Two results of independent interest are used for it and are also stated: a decomposition theorem,
+    by which the vertices of such a hypergraph are covered by a linear family of edges and by
+    pairwise disjoint complete 3-uniform hypergraphs on four vertices, and the bound
+    |E| + |V| ≤ binom(T+2, 2) for a class of graphs that contains the τ-critical graphs with
+    transversal number T. As a consequence the project proves Eckhoff's conjecture on finite families
+    of convex sets in the plane, a version of Helly's theorem in which up to m - 1 sets may be left
+    out. It also proves that the bound of the conjecture is attained for every m, describes all graphs
+    and all τ-critical hypergraphs with equality in these bounds, and proves that for m ≥ 4 the extremal
+    structure is unique, as was conjectured by Jobson, Kézdy, Pervenecki and Lehel.
+  authors:
+    - "XunDi Bai"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "XunDi Bai"
+
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [05C65, 05D05, 05D15, 52A35]
+
+sources:
+  - title: "A proof of the Szemerédi–Petruska conjecture"
+    authors: ["XunDi Bai"]
+    id: "https://doi.org/10.5281/zenodo.25513378"
+    type: paper
+    location: "Zenodo, preprint of 22 December 2026"
+    relationship: formalizes
+    note: >-
+      The preprint contains the informal proof. It has not been refereed by a journal. The compared
+      theorems are Conjecture 1.1, Theorems 1.2, 1.5, 3.1, 4.1 and 6.1, Corollaries 1.3, 1.4, 1.6 and
+      7.3, and Remark 7.1 in that text. The preprint says that Theorems 1.5 and 6.1, Corollaries 1.6 and
+      7.3 and the first statement of Corollary 1.3 are not formalised; they were formalised later, in
+      this project.
+    author_endorsement: participated
+  - title: "On a combinatorial problem. I"
+    authors: ["Endre Szemerédi", "György Petruska"]
+    id: "https://real-j.mtak.hu/5458/"
+    type: paper
+    location: "Studia Scientiarum Mathematicarum Hungarica 7 (1972), 363–374"
+    relationship: background
+    note: >-
+      Origin of the problem. The paper proves n ≤ 8m² + 3m and gives examples with n = binom(m+2, 2).
+      It calls an asymptotic form of the bound a reasonable conjecture and says that the authors
+      believe their construction to be extremal. The exact inequality is the form of the conjecture in
+      the later literature.
+    author_endorsement: not-contacted
+  - title: "Upper bound on the order of τ-critical hypergraphs"
+    authors: ["András Gyárfás", "Jenő Lehel", "Zsolt Tuza"]
+    id: "https://doi.org/10.1016/0095-8956(82)90065-X"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 33 (1982), 161–165"
+    relationship: background
+    note: "Connects the problem with τ-critical hypergraphs and proves n ≤ 2m² + m."
+  - title: "The equivalence of the Szemerédi and Petruska conjecture and the maximum order of 3-uniform τ-critical hypergraphs"
+    authors: ["André E. Kézdy", "Jenő Lehel"]
+    id: "https://doi.org/10.1007/s40879-023-00660-x"
+    type: paper
+    location: "European Journal of Mathematics 9 (2023), Paper 62; arXiv:2204.02859"
+    relationship: background
+    note: "Detailed proof that the two forms of the conjecture are equivalent. Only one direction is needed and formalised here."
+  - title: "An asymptotic resolution of a conjecture of Szemerédi and Petruska"
+    authors: ["André E. Kézdy", "Jenő Lehel"]
+    id: "https://doi.org/10.1016/j.disc.2023.113469"
+    type: paper
+    location: "Discrete Mathematics 346 (2023), Paper 113469; arXiv:2208.11573"
+    relationship: background
+    note: "Proves n ≤ binom(m+2, 2) + O(m^(5/3)), the best published bound for general m that is known to us."
+  - title: "The Szemerédi–Petruska conjecture for a few small values"
+    authors: ["Adam S. Jobson", "André E. Kézdy", "Jenő Lehel"]
+    id: "https://doi.org/10.1007/s40879-021-00466-9"
+    type: paper
+    location: "European Journal of Mathematics 7 (2021), 1791–1798; arXiv:2010.01228"
+    relationship: background
+    note: "Proves the conjecture for m = 2, 3, 4. The case m = 1 is easy."
+  - title: "Criticality–compression–closure and a linear error bound for the Szemerédi–Petruska conjecture"
+    authors: ["Z. Zhou"]
+    id: "https://doi.org/10.5281/zenodo.22928657"
+    type: paper
+    location: "Zenodo, preprint of 24 September 2026"
+    relationship: background
+    note: "States the bound binom(m+2, 2) + m - 1. We have not checked its proof and do not use it."
+  - title: "Order plus size of τ-critical graphs"
+    authors: ["András Gyárfás", "Jenő Lehel"]
+    id: "https://doi.org/10.1002/jgt.22603"
+    type: paper
+    location: "Journal of Graph Theory 96 (2021), 85–86; arXiv:1908.05225"
+    relationship: background
+    note: >-
+      Proves |E| + |V| ≤ binom(t+2, 2) for τ-critical graphs. SP.graph_bound proves the same bound
+      under a weaker hypothesis.
+  - title: "Eckhoff's problem on convex sets in the plane"
+    authors: ["Adam S. Jobson", "André E. Kézdy", "Jenő Lehel"]
+    id: "https://doi.org/10.37236/9978"
+    type: paper
+    location: "Electronic Journal of Combinatorics 28 (2021), Paper P3.43"
+    relationship: background
+    note: "Deduces Eckhoff's conjecture from the Szemerédi–Petruska conjecture. SP.eckhoff follows this deduction."
+  - title: "On a conjecture of Szemerédi and Petruska"
+    authors: ["Adam S. Jobson", "André E. Kézdy", "Tim Pervenecki"]
+    id: "https://arxiv.org/abs/1904.04921"
+    type: paper
+    location: "Preprint, 2019; arXiv:1904.04921"
+    relationship: background
+    note: "Defines (n, m)-structures and conjectures their uniqueness in the extremal case. SP.structure_unique is this statement for m ≥ 4."
+  - title: "Problems in discrete geometry"
+    authors: ["Jürgen Eckhoff"]
+    id: "https://doi.org/10.1007/978-3-319-28186-5_26"
+    type: paper
+    location: "Convexity and Discrete Geometry Including Graph Theory, Springer (2016), 269–273"
+    relationship: background
+    note: "Problem 6 is Eckhoff's conjecture. We had no access to the full text and cite it after the paper of Jobson, Kézdy and Lehel."
+  - title: "A kernelization algorithm for d-Hitting Set"
+    authors: ["Faisal N. Abu-Khzam"]
+    id: "https://doi.org/10.1016/j.jcss.2009.09.002"
+    type: paper
+    location: "Journal of Computer and System Sciences 76 (2010), 524–531"
+    relationship: background
+    note: "Uses linear families of edges that cannot be extended, as the decomposition theorem does, for another purpose."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/10107"
+    relationship: independent
+    note: >-
+      A formal statement of the conjecture, without a proof, proposed for the Formal Conjectures
+      collection. We do not know of an earlier formal proof.
+
+status:
+  scope: >-
+    Fully formalised: the Szemerédi–Petruska conjecture for all m ≥ 1, the bound for 3-uniform
+    τ-critical hypergraphs, the decomposition theorem, the graph bound, Eckhoff's conjecture, the
+    statement that at least n - binom(m+2, 2) vertices belong to all largest cliques, the examples that
+    show that the bound is attained for every m, the least m for a given n ≥ 7, the description of all
+    cases of equality for graphs and for hypergraphs, and the uniqueness of the extremal structure for
+    m ≥ 4. Not formalised: the direction of the equivalence of Gyárfás, Lehel and Tuza that is not needed
+    for the proof, the fact that the three hypergraphs of SP.extremal are τ-critical and give
+    equality, and the enumeration of small cases by computer.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.5", "Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The AI chose the problem, found the informal proof, wrote the text of the preprint, wrote all
+        Lean files, ported them to Lean 4.37.1 and wrote these metadata.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "personal computers and a cloud container"
+      prompting_notes: >-
+        The author asked for a complete proof of an open conjecture that is known by name and required
+        a formal verification in Lean before publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author set the aim, directed the work and decided what is published. The mathematics and
+    the Lean code were produced by the AI.
+
+fidelity:
+  divergences: >-
+    The statements agree with the preprint. SP.szemeredi_petruska does not assume that the members of
+    G have three elements, that n - m ≥ 3, or that every vertex is in some largest clique, so it is
+    formally slightly more general than some versions in the literature. In SP.graph_extremal and
+    SP.graph_bound isolated vertices are allowed and are not counted. In SP.extremal the graph 2K₂ is
+    written as starForest 2 1. The formal proofs of the graph bound and of its case of equality differ
+    from the written ones in some case distinctions; see README.md.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 and Claude Opus 5.6, in separate sessions"
+  notes: >-
+    The informal proof and the formal statements were reviewed by AI in separate sessions. As an
+    independent check, all 3-uniform τ-critical hypergraphs with t ≤ 4 were enumerated by computer, and
+    the results agree with SP.main and SP.extremal. A clean build of the five Lean modules in the archive
+    of the preprint, run by the human author on 23 December 2026, completed with no errors and no
+    warnings. The author read the written proofs of the results that the preprint calls not formalised
+    line by line with the help of an AI tool. There has been no peer review.
+
+alignment:
+  namespace: "SP"
+  statements:
+    - source: "Szemerédi–Petruska conjecture (Conjecture 1.1 of the preprint)"
+      lean: "SP.szemeredi_petruska"
+      module: "SzemerediPetruska.Conjecture"
+      status: "proved"
+      note: "n is Fintype.card α. The hypotheses hmax and hinter say that the largest cliques have n - m vertices and that no vertex is in all of them."
+    - source: "Theorem 1.2 of the preprint"
+      lean: "SP.main"
+      module: "SzemerediPetruska.Main"
+      status: "proved"
+      note: "The vertices are the elements of the edges, so there are no isolated vertices."
+    - source: "Decomposition theorem (Theorem 3.1 of the preprint)"
+      lean: "SP.decomposition"
+      module: "SzemerediPetruska.Decomp"
+      status: "proved"
+    - source: "Graph bound (Theorem 4.1 of the preprint)"
+      lean: "SP.graph_bound"
+      module: "SzemerediPetruska.Graph"
+      status: "proved"
+      note: "Isolated vertices are allowed in G and are not counted."
+    - source: "Eckhoff's conjecture (Corollary 1.4 of the preprint)"
+      lean: "SP.eckhoff"
+      module: "SzemerediPetruska.Conjecture"
+      status: "proved"
+      note: "The plane is any real vector space of dimension 2, and the family is indexed by a finite set."
+    - source: "First statement of Corollary 1.3 of the preprint"
+      lean: "SP.card_common_ge"
+      module: "SzemerediPetruska.Cliques"
+      status: "proved"
+      note: "The left side is a difference of natural numbers, which is 0 if n ≤ binom(m+2, 2)."
+    - source: "Remark 7.1 of the preprint (sharpness, Szemerédi and Petruska 1972)"
+      lean: "SP.bound_attained"
+      module: "SzemerediPetruska.Piercing"
+      status: "proved"
+      note: "The remark gives critical hypergraphs; the Lean statement gives the corresponding hypergraphs of the conjecture."
+    - source: "Corollary 7.3 of the preprint, first part"
+      lean: "SP.least_defect"
+      module: "SzemerediPetruska.Piercing"
+      status: "proved"
+      note: "SP.Unpierced n m says that some 3-uniform hypergraph on n vertices has largest cliques with n - m vertices and no common vertex."
+    - source: "Corollary 7.3 of the preprint, the estimate √(2n) + O(1)"
+      lean: "SP.least_defect_asymptotic"
+      module: "SzemerediPetruska.Piercing"
+      status: "proved"
+      note: "With explicit constants: m < √(2n) < m + 2."
+    - source: "Theorem 6.1 of the preprint (equality in the graph bound)"
+      lean: "SP.graph_extremal"
+      module: "SzemerediPetruska.GraphExtremal"
+      status: "proved"
+      note: "The graph without its isolated vertices is G.induce G.support."
+    - source: "Theorem 1.5 of the preprint (equality for hypergraphs)"
+      lean: "SP.extremal"
+      module: "SzemerediPetruska.Extremal"
+      status: "proved"
+      note: "SP.IsPlus H Δ says that H is isomorphic to Δ⁺."
+    - source: "Corollary 1.6 of the preprint (uniqueness of the extremal structure)"
+      lean: "SP.structure_unique"
+      module: "SzemerediPetruska.Structures"
+      status: "proved"
+      note: "The names of the elements are given by a bijection from the vertices and the edges of the complete graph with m + 1 vertices."
+
+acknowledgements: >-
+  The project uses Lean 4 and Mathlib. Claude (Anthropic) was used as described under automation.

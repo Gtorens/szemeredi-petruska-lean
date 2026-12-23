@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SP.szemeredi_petruska",
+    "SP.main",
+    "SP.eckhoff",
+    "SP.decomposition",
+    "SP.graph_bound",
+    "SP.card_common_ge",
+    "SP.graph_extremal",
+    "SP.extremal",
+    "SP.structure_unique",
+    "SP.bound_attained",
+    "SP.least_defect",
+    "SP.least_defect_asymptotic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
