@@ -209,8 +209,14 @@ hypergraph with transversal number `t`.
    than `t` vertices and, by criticality, it is the whole hypergraph `H`. This gives `SP.extremal`. For
    `SP.structure_unique`, the triples that are in no member of the structure contain a `τ`-critical
    hypergraph with transversal number `m` that covers all elements. It is `K_{m+1}⁺` by `SP.extremal`, and
-   the complements of the members of the structure are transversals of it with `m` elements. The members
-   are determined from this.
+   the complements of the members of the structure are transversals of it with `m` elements. This alone
+   does not determine the members, because any `m` of the `m + 1` vertices of `K_{m+1}` are also such a
+   transversal. But the intersection of the members is empty, so for every edge `ij` some member does not
+   contain the element that is named by `ij`. The complement of this member is a transversal with `m`
+   elements that contains `ij`, so it consists of `ij` and of all vertices of `K_{m+1}` except `i` and
+   `j`. Hence the member is `N_{ij} = {i, j} ∪ {all edges different from ij}`, and all sets `N_{ij}` are
+   members. For `m ≥ 4` their intersection is already empty. Every proper non-empty subfamily of the
+   structure has a common element, so there are no other members.
 
 7. **The least defect** (`SzemerediPetruska/Piercing.lean`). Let the edges of the complete graph with
    `m + 1` vertices be properly coloured with exactly `c` colours. The vertices and the colours together
